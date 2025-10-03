@@ -1,44 +1,56 @@
 <!DOCTYPE html>
 <?php
     require_once "includes/banco.php";
+    $ordem = $_GET['ord'] ?? "";
+    $search = $_GET['search'] ?? "";
 ?>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Treinamentos</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 </head>
 <body>
     <header>
         <h1>Treinamentos Mallon</h1>
-        <p>Ordenar: 
-            <a href="">Data</a> |
-            <a href="">Tipo</a> |
-            <a href="">Situação</a> |
-            <a href="">Filial</a> |
-            Buscar <input type="text" name="search" id="search"><input type="submit" value="Pesquisar">
+            <form method="get" action="index.php"><p>Ordenar:
+                <a href="index.php?ord=data&search=<?php echo $search;?>">Data</a></br>
+                Buscar <input type="text" name="search" id="search"><input type="submit" value="Pesquisar">
+                <a href="new-treinamento.php" id="nt">Novo treinamento</a>
+            </form>
         </p>
     </header>
     <table>
-        <?php
-            $busca = $banco->query("select * from treinamentos");
+        <div class="lista">
+            <?php
+            $q = "select id, D7, CouV, nome, filial, DATE_FORMAT(inicio, '%d-%m-%Y') as data_formatada, DATE_FORMAT(fim, '%d-%m-%Y') as data_formatada2, cod, tipo, situacao from treinamentos";
+            if(!empty($search)){
+                $q .= " where nome like '%$search%' or filial like '%$search%' or cod like '%$search%' or tipo like '%$search%' or situacao like '%$search%'";
+            }
+            if($ordem == "data"){
+                $q .= " order by inicio asc";
+            }
+            $busca = $banco->query($q);
             if (!$busca) {
-                echo "Falha na busca";
+                    echo "Falha na busca";
             } else {
-                while ($reg = $busca->fetch_object()) {
-                    echo "<tr><td>$reg->D7 |
-                    <td>$reg->CouV |
-                    <td>$reg->nome |
-                    <td>$reg->filial |
-                    <td>$reg->inicio |
-                    <td>$reg->fim |
-                    <td>$reg->cod |
-                    <td>$reg->tipo |
-                    <td>$reg->situacao";
+            while ($reg = $busca->fetch_object()) {
+                echo "<tr><td>$reg->D7
+                <td>$reg->CouV
+                <td>$reg->nome
+                <td>$reg->filial
+                <td>$reg->data_formatada
+                <td>$reg->data_formatada2
+                <td>$reg->cod
+                <td>$reg->tipo
+                <td>$reg->situacao
+                <td><i class= 'material-icons'><a href='edit-treinamento.php?id=$reg->id'>edit</a></i>";
                 }
             }
-        ?>
-        
+            ?>
+        </div>        
     </table>
 </body>
 </html>

@@ -1,0 +1,12 @@
+table td{
+    border: 1px solid black;
+}
+
+#nt{
+    float: right;
+}
+
+div.lista{
+    display: flex;
+    justify-content: center;
+}
