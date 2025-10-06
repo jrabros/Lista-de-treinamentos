@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Treinamentos</title>
     <link rel="stylesheet" href="styles/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 </head>
 <body>
     <div>
@@ -28,7 +29,7 @@
 
                 $q = "insert into treinamentos (D7, CouV, nome, filial, inicio, fim, cod, nome_curso, tipo, situacao) values ('$d7', '$cv', '$nome', '$filial', '$inicio', '$final', '$cod', '$nome_curso', '$modo', '$situacao')";
                  if($banco->query($q)){         
-                    echo "Sucesso";
+                    echo "Sucesso </br><a href='index.php'> <span class='material-icons'>arrow_back</span></a>";
                 } else {
                     echo "Falha!";
                 }
