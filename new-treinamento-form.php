@@ -20,6 +20,6 @@
             <option value="Concluído">Concluído</option>
             <option value="Em breve">Em breve</option>
         </select>
-        <tr><td><input type="submit" value="Salvar">
+        <tr><td><input type="submit" class="btn btn-primary" value="Salvar">
     </table>
 </form>

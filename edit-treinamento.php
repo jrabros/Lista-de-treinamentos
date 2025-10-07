@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <?php
     require_once "includes/banco.php";
+    require_once "includes/funcoes.php";
 ?>
 <html lang="pt-br">
 <head>
@@ -13,7 +14,7 @@
 
 </head>
 <body>
-    <div>
+    <div class="container">
         <?php
             if(isset($_GET['id'])){
                 require "edit-treinamento-form.php";
@@ -27,8 +28,10 @@
                 } else {
                 echo "Falha <a href='index.php'> <span class='material-icons'>arrow_back</span></a>";
             }  
+            echo back();
         ?>
     </div>
+    
 </body>
 </html>
     

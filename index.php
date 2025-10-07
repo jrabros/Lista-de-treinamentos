@@ -19,14 +19,15 @@
     <div class="container">
         <h1>Treinamentos Mallon</h1>
         <form method="get" action="index.php"><p>Ordenar
-            <a href="index.php?ord=data&search=<?php echo $search;?>">Data</a></br>
+            <a href="index.php?ord=data&search=<?php echo $search;?>">Data</a> |
+            <a href="index.php">Todos</a></br>
             <input type="text" name="search" id="search" placeholder="Search...">
             <a href="new-treinamento.php" id="nt">Novo treinamento</a>
         </form>
-        </header>
+    </header>
     </div>
     <div class="container">
-        <table>       
+        <table class="table">       
             <?php
             $q = "select id, D7, CouV, nome, filial, DATE_FORMAT(inicio, '%d-%m-%Y') as data_formatada, DATE_FORMAT(fim, '%d-%m-%Y') as data_formatada2, cod, tipo, situacao from treinamentos";
             if(!empty($search)){
@@ -54,6 +55,6 @@
             }
             ?>               
         </table>
-    </div> 
+    </div>
 </body>
 </html>
