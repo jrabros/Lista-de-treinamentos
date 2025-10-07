@@ -23,12 +23,11 @@
                 $id = $_POST['id'];
                 $q = "update treinamentos set situacao = '$situacao' where id = '$id' limit 1";   
                 $banco->query($q);
-                echo "Atualizado com sucesso!";
-                echo "</br> <a href='index.php'> <span class='material-icons'>arrow_back</span></a>";
+                echo "<h2>Atualizado com sucesso!</h2></br>";
+                echo back();
                 } else {
-                echo "Falha <a href='index.php'> <span class='material-icons'>arrow_back</span></a>";
-            }  
-            echo back();
+                echo back();
+            } 
         ?>
     </div>
     
