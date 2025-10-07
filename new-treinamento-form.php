@@ -1,3 +1,4 @@
+
 <h1>Novo treinamento</h1>
 <form action="new-treinamento.php" method="post">
     <table>

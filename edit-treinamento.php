@@ -9,6 +9,7 @@
     <title>Treinamentos</title>
     <link rel="stylesheet" href="styles/style.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
 
 </head>
 <body>
@@ -21,8 +22,8 @@
                 $id = $_POST['id'];
                 $q = "update treinamentos set situacao = '$situacao' where id = '$id' limit 1";   
                 $banco->query($q);
-                echo "deu nos";
-                echo "<a href='index.php'> <span class='material-icons'>arrow_back</span></a>";
+                echo "Atualizado com sucesso!";
+                echo "</br> <a href='index.php'> <span class='material-icons'>arrow_back</span></a>";
                 } else {
                 echo "Falha <a href='index.php'> <span class='material-icons'>arrow_back</span></a>";
             }  

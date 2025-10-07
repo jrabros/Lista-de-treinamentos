@@ -11,19 +11,22 @@
     <title>Treinamentos</title>
     <link rel="stylesheet" href="styles/style.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
 </head>
 <body>
     <header>
+    <div class="container">
         <h1>Treinamentos Mallon</h1>
-            <form method="get" action="index.php"><p>Ordenar:
-                <a href="index.php?ord=data&search=<?php echo $search;?>">Data</a></br>
-                Buscar <input type="text" name="search" id="search"><input type="submit" value="Pesquisar">
-                <a href="new-treinamento.php" id="nt">Novo treinamento</a>
-            </form>
-        </p>
-    </header>
-    <table>
-        <div class="lista">
+        <form method="get" action="index.php"><p>Ordenar
+            <a href="index.php?ord=data&search=<?php echo $search;?>">Data</a></br>
+            <input type="text" name="search" id="search" placeholder="Search...">
+            <a href="new-treinamento.php" id="nt">Novo treinamento</a>
+        </form>
+        </header>
+    </div>
+    <div class="container">
+        <table>       
             <?php
             $q = "select id, D7, CouV, nome, filial, DATE_FORMAT(inicio, '%d-%m-%Y') as data_formatada, DATE_FORMAT(fim, '%d-%m-%Y') as data_formatada2, cod, tipo, situacao from treinamentos";
             if(!empty($search)){
@@ -49,8 +52,8 @@
                 <td><i class= 'material-icons'><a href='edit-treinamento.php?id=$reg->id'>edit</a></i>";
                 }
             }
-            ?>
-        </div>        
-    </table>
+            ?>               
+        </table>
+    </div> 
 </body>
 </html>

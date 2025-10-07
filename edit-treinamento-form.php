@@ -24,9 +24,9 @@
             <option value="Concluído" <?= $reg->situacao == "Concluído" ? "selected" : "" ?>>Concluído</option>
             <option value="Em breve" <?= $reg->situacao == "Em breve" ? "selected" : "" ?>>Em breve</option>
         </select>
-        <tr><td><input type="submit" value="Atualizar">
+        <tr><td><input type="submit"  class="btn btn-primary" value="Atualizar">
         <a href="delete-treinamento.php?id=<?php echo $reg->id; ?>" onclick="return confirm('Tem certeza de que deseja deletar este treinamento?')">
-                <button type="button">Deletar treinamento</button>
+                <button type="button" class="btn btn-danger">Deletar treinamento</button>
             </a>
     </table>
 </form>
