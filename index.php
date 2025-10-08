@@ -17,7 +17,7 @@
 <body>
     <header>
     <div class="container">
-        <h1>Treinamentos Mallon</h1>
+        <h1 class="text-center text-primary">Treinamentos Mallon</h1>
         <form method="get" action="index.php"><p>Ordenar
             <a href="index.php?ord=data&search=<?php echo $search;?>">Data</a> |
             <a href="index.php">Todos</a></br>

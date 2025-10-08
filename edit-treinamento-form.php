@@ -5,7 +5,9 @@
     $reg = $busca->fetch_object();
 ?>
 
-<h1>Editando treinamento</h1>
+<header>
+    <h1 class="text-center text-primary">Editando treinamento</h1>
+</header>
 <form action="edit-treinamento.php" method="post">
     <input type="hidden" name="id" value="<?php echo $reg->id;?>">
     <table>
