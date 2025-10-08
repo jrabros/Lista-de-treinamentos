@@ -26,7 +26,7 @@
         </form>
     </header>
     </div>
-    <div class="container-fluid p-3">       
+    <div class="container-fluid p-3">     
             <?php
             $q = "select id, D7, CouV, nome, filial, DATE_FORMAT(inicio, '%d-%m-%Y') as data_formatada, DATE_FORMAT(fim, '%d-%m-%Y') as data_formatada2, cod, tipo, situacao from treinamentos";
             if(!empty($search)){
@@ -36,23 +36,36 @@
                 $q .= " order by inicio asc";
             }
             $busca = $banco->query($q);
+            echo "<table class='table table-hover table-bordered'>
+                <thead class='text-center'>
+                    <tr>
+                        <th>D7
+                        <th>Caminhões / Vans
+                        <th>Nome
+                        <th>Filial
+                        <th>Inicio
+                        <th>Fim
+                        <th>Código
+                        <th>Modo
+                        <th>Situação
+                    <th>Editar
+                </thead>";
             if (!$busca) {
                     echo "Falha na busca";
             } else {
                 while ($reg = $busca->fetch_object()) {
-                echo "<div class='row p-1'>
-                <div class='col-1 border border primary'>$reg->D7</div>
-                <div class='col border border primary'>$reg->CouV</div>
-                <div class='col-2 border border primary'>$reg->nome</div>
-                <div class='col-2 border border primary'>$reg->filial</div>
-                <div class='col border border primary'>$reg->data_formatada</div>
-                <div class='col border border primary'>$reg->data_formatada2</div>
-                <div class='col border border primary'>$reg->cod</div>
-                <div class='col border border primary'>$reg->tipo</div>
-                <div class='col border border primary'>$reg->situacao</div>
-                <div class='col border border primary'><i class= 'material-icons'><a href='edit-treinamento.php?id=$reg->id'>edit</a></i></div>
-                </div>";
+                echo "<tbody><tr><td>$reg->D7
+                    <td>$reg->CouV
+                    <td>$reg->nome
+                    <td>$reg->filial
+                    <td>$reg->data_formatada
+                    <td>$reg->data_formatada2
+                    <td>$reg->cod
+                    <td>$reg->tipo
+                    <td>$reg->situacao
+                    <td><i class= 'material-icons'><a href='edit-treinamento.php?id=$reg->id'>edit</a></i>";
                 }
+                echo "</tbody></table>";
             }
             // while ($reg = $busca->fetch_object()) {
             //     echo "<tr><td>$reg->D7
@@ -67,6 +80,18 @@
             //     <td><i class= 'material-icons'><a href='edit-treinamento.php?id=$reg->id'>edit</a></i>";
             //     }
             // }
+            // <div class='row p-1'>
+            //     <div class='col-1 border border primary bg-primary text-white'>$reg->D7</div>
+            //     <div class='col border border primary bg-primary text-white'>$reg->CouV</div>
+            //     <div class='col-2 border border primary bg-primary text-white'>$reg->nome</div>
+            //     <div class='col-2 border border primary bg-primary text-white'>$reg->filial</div>
+            //     <div class='col border border primary bg-primary text-white'>$reg->data_formatada</div>
+            //     <div class='col border border primary bg-primary text-white'>$reg->data_formatada2</div>
+            //     <div class='col border border primary bg-primary text-white'>$reg->cod</div>
+            //     <div class='col border border primary bg-primary text-white'>$reg->tipo</div>
+            //     <div class='col border border primary bg-primary text-white'>$reg->situacao</div>
+            //     <div class='col'><i class= 'material-icons'><a href='edit-treinamento.php?id=$reg->id'>edit</a></i></div>
+            //     </div>
             ?>
     </div>
 </body>

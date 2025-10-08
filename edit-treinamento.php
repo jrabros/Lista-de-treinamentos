@@ -24,10 +24,10 @@
                 $q = "update treinamentos set situacao = '$situacao' where id = '$id' limit 1";   
                 $banco->query($q);
                 echo "<h2>Atualizado com sucesso!</h2></br>";
-                echo back();
                 } else {
-                echo back();
+                    echo"Falha";
             } 
+            echo back();
         ?>
     </div>
     

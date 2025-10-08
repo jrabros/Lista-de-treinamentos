@@ -31,13 +31,12 @@
 
                 $q = "insert into treinamentos (D7, CouV, nome, filial, inicio, fim, cod, nome_curso, tipo, situacao) values ('$d7', '$cv', '$nome', '$filial', '$inicio', '$final', '$cod', '$nome_curso', '$modo', '$situacao')";
                  if($banco->query($q)){         
-                    echo "Sucesso"; 
-                    echo back();
+                    echo "Sucesso";
                 } else {
                     echo "Falha!";
-                    echo back();
                 }
-            } 
+            }
+            echo back();
         ?>
     </div>
 </body>
