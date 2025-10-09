@@ -18,7 +18,7 @@
         <tr><td>Data Inicio <input type="text" name="data" id="data" value="<?php echo $reg->inicio;?>" readonly>
         Data Final <input type="text" name="datafinal" id="datafinal" value="<?php echo $reg->fim;?>" readonly>
         <tr><td>Código do curso <input type="text" name="cod" id="cod" size="8" value="<?php echo $reg->cod;?>" readonly >
-        Nome do curso <input type="text" name="nome_curso" size="50" value="<?php echo $reg->nome_curso;?>">
+        Nome do curso <input type="text" name="nome_curso" size="50" value="<?php echo $reg->nome_curso;?>" readonly>
         <tr><td>Modo <input type="text" value="<?php echo $reg->tipo;?>" readonly >
         <label for="situacao">Situação:</label>
         <select name="situacao" id="situacao" required>

@@ -28,7 +28,7 @@
     </div>
     <div class="container-fluid p-3">     
             <?php
-            $q = "select id, D7, CouV, nome, filial, DATE_FORMAT(inicio, '%d-%m-%Y') as data_formatada, DATE_FORMAT(fim, '%d-%m-%Y') as data_formatada2, cod, tipo, situacao from treinamentos";
+            $q = "select t.id, t.D7, c.vansoucaminhao, t.nome, t.filial, DATE_FORMAT(t.inicio, '%d-%m-%Y') as data_formatada, DATE_FORMAT(t.fim, '%d-%m-%Y') as data_formatada2, t.cod, t.tipo, t.situacao from treinamentos t join couv c on t.CouV = c.cod";
             if(!empty($search)){
                 $q .= " where nome like '%$search%' or filial like '%$search%' or cod like '%$search%' or tipo like '%$search%' or situacao like '%$search%'";
             }
@@ -55,7 +55,7 @@
             } else {
                 while ($reg = $busca->fetch_object()) {
                 echo "<tbody><tr><td>$reg->D7
-                    <td>$reg->CouV
+                    <td>$reg->vansoucaminhao
                     <td>$reg->nome
                     <td>$reg->filial
                     <td>$reg->data_formatada

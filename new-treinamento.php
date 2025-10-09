@@ -31,9 +31,11 @@
 
                 $q = "insert into treinamentos (D7, CouV, nome, filial, inicio, fim, cod, nome_curso, tipo, situacao) values ('$d7', '$cv', '$nome', '$filial', '$inicio', '$final', '$cod', '$nome_curso', '$modo', '$situacao')";
                  if($banco->query($q)){         
-                    echo "Sucesso";
+                    echo "<div class='alert alert-success'>
+                    Treinamento registrado com sucesso!</div>";
                 } else {
-                    echo "Falha!";
+                    echo "<div class='alert alert-danger'>
+                    Falha ao registrar!</div>";
                 }
             }
             echo back();

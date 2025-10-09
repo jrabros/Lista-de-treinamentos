@@ -19,7 +19,8 @@
             $id = $_GET['id'];
             $q = "delete from treinamentos where id = $id LIMIT 1";
             $banco->query($q);
-            echo "<h2>Treinamento excluido com sucesso!<h2> </br>";
+            echo "<div class='alert alert-success'>
+                Treinamento exluido!</div></br>";
             echo back();
         ?>
     </div>

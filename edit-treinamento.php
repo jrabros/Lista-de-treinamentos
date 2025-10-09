@@ -25,7 +25,8 @@
                 echo "<div class='alert alert-success'>
                     Atualizado com sucesso!</div>";
                 } else {
-                    echo"Falha";
+                    echo"<div class='alert alert-danger'>
+                    Falha ao registrar!</div>";
             } 
             echo back();
         ?>
